@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DATA QUALITY ENGINE (DAQUE) - Portal de Arquitectura Empresarial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#ffffff',
+                primaryTextColor: '#1a202c',
+                primaryBorderColor: '#2b6cb0',
+                lineColor: '#4a5568',
+                fontFamily: 'Inter, sans-serif'
+            },
+            securityLevel: 'loose'
+        });
+
+        const diagrams = {
+            "intro": {
+                title: "00 - Introducción y Resumen Ejecutivo",
+                desc: "Contexto fundacional, principios de diseño y guía de lectura para la arquitectura del Motor de Calidad de Datos.",
+                type: "html",
+                code: `
+                <div class="space-y-6 text-slate-700">
+                    <div class="bg-gradient-to-r from-sky-50 to-white p-6 rounded-xl border border-sky-100 shadow-sm">
+                        <h3 class="text-xl font-bold text-sky-800 mb-3 flex items-center gap-2">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            Visión General de la Solución
+                        </h3>
+                        <p class="leading-relaxed">
+                            <strong>DAQUE (Data Quality Engine)</strong> es una plataforma de misión crítica diseñada para resolver un problema fundamental en organizaciones con altos volúmenes de información regulada: <em>cómo gobernar y asegurar la calidad de los datos sin comprometer la seguridad ni saturar las redes corporativas.</em> 
+                        </p>
+                        <p class="leading-relaxed mt-2">
+                            Este portal consolida el <strong>Documento de Arquitectura de Software (SAD)</strong>. Su propósito es alinear a <em>stakeholders</em> de negocio, arquitectos, ingenieros de desarrollo y equipos de infraestructura bajo una única "fuente de la verdad" técnica.
+                        </p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                            <h3 class="text-lg font-bold text-slate-800 mb-3 border-b border-slate-100 pb-2">Razón del Diseño (Arquitectura Base)</h3>
+                            <ul class="space-y-3">
+                                <li class="flex items-start gap-2">
+                                    <div class="mt-1 text-emerald-600"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg></div>
+                                    <div><strong>Gobierno Central, Ejecución Local:</strong> Para evitar el costoso y riesgoso movimiento de petabytes de datos hacia la nube central, DAQUE centraliza únicamente la <em>inteligencia</em> (las reglas), pero delega la ejecución de validaciones al ambiente local (TÓTAL REPORT®) donde residen los datos.</div>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <div class="mt-1 text-emerald-600"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg></div>
+                                    <div><strong>Zero Trust & Air-Gapped Ready:</strong> La arquitectura asume infraestructuras de cliente altamente restrictivas, soportando distribuciones asíncronas seguras sin depender de conexiones permanentes a internet (Modelos Desconectados).</div>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <div class="mt-1 text-emerald-600"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg></div>
+                                    <div><strong>Inmutabilidad y Auditoría (WORM):</strong> Ninguna regla puede llegar a producción sin pasar por un ciclo de aprobación. Todo evento es trazable desde el requerimiento normativo hasta el hallazgo en SQL.</div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                            <h3 class="text-lg font-bold text-slate-800 mb-3 border-b border-slate-100 pb-2">Importancia de estos Diagramas</h3>
+                            <p class="mb-3 text-sm">Esta documentación no es un esquema de flujo libre; está construida bajo estándares de la industria para evitar ambigüedades técnicas:</p>
+                            <ul class="space-y-3 text-sm">
+                                <li><span class="font-bold text-indigo-600">C4 Model (Context, Containers, Components):</span> Utilizado en las Vistas 01, 02 y 03 para hacer zoom progresivo desde los usuarios hasta las clases de código, facilitando la incorporación de nuevos desarrolladores.</li>
+                                <li><span class="font-bold text-indigo-600">UML (Deployment & Sequence):</span> Utilizado en las Vistas 04 y 05 para guiar a los ingenieros de Infraestructura, DevOps y Ciberseguridad sobre topologías de red y protocolos seguros.</li>
+                                <li><span class="font-bold text-indigo-600">ERD & Máquinas de Estado:</span> Utilizado en las Vistas 06 y 07 para guiar a los DBAs e Ingenieros de Datos en la correcta estructuración y normalización de la persistencia.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 text-center text-sm font-medium">
+                        👈 Utilice el menú lateral para navegar por las diferentes vistas arquitectónicas del sistema.
+                    </div>
+                </div>
+                `,
+                details: `
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Nota para el Lector</h3>
+                    <p class="mb-4">Este documento está escrito bajo el paradigma <em>Docs-as-Code</em>. Los diagramas se generan en tiempo real de forma vectorial, garantizando que el diseño y la documentación vivan juntos. Esta introducción establece la justificación del <strong>Por Qué</strong>, mientras que los diagramas subsecuentes dictaminan el <strong>Cómo</strong> técnico.</p>
+                `
+            },
+            "ctx": {
+                title: "01 - Vista de Contexto Arquitectónico",
+                desc: "Administración centralizada de reglas y ejecución descentralizada en ambientes TÓTAL REPORT®.",
+                type: "mermaid",
+                code: `flowchart LR
+                    classDef person fill:#f1f5f9,stroke:#64748b,color:#0f172a,stroke-width:2px
+                    classDef system fill:#e0f2fe,stroke:#0284c7,color:#0f172a,stroke-width:2px
+                    classDef tr fill:#dcfce7,stroke:#16a34a,color:#0f172a,stroke-width:2px
+                    classDef ts fill:#ffedd5,stroke:#ea580c,color:#0f172a,stroke-width:2px
+                    classDef tot fill:#e0f2fe,stroke:#0284c7,color:#0f172a,stroke-width:2px
+                    
+                    subgraph Actores_y_Entidades [" "]
+                        direction TB
+                        U_Func["<b>Usuarios funcionales</b><br/><br/>Diseñador funcional<br/>Revisor normativo<br/>Aprobador / liberador"]:::person
+                        U_Tec["<b>Usuarios técnicos</b><br/><br/>Administrador global<br/>Operador de ambiente<br/>Auditor"]:::person
+                        Ent["<b>Entidades / Normas</b><br/><br/>SFC, DIAN, BRC u otras<br/>Anexos, circulares<br/>Catálogos y vigencias"]:::person
+                    end
+
+                    subgraph Boundary ["Sistema DAQUE"]
+                        DC["«System»<br/><b>DAQUE Core</b><br/><br/>Administra reglas<br/>Versiona y empaqueta<br/>Distribuye validaciones<br/>Audita ciclo de vida"]:::system
+                    end
+
+                    subgraph Ecosistema_Externo [" "]
+                        direction TB
+                        TR["«External System»<br/><b>TÓTAL REPORT®</b><br/><br/>Carga de fuentes<br/>Transformación<br/>Pretransmisión<br/>SQL Server local"]:::tr
+                        TS["«External System»<br/><b>TÓTAL SUPERVISIÓN®</b><br/><br/>Monitoreo de calidad<br/>Hallazgos<br/>Adopción de paquetes<br/>Gobierno ejecutivo"]:::ts
+                        TOT["«External System»<br/><b>TOTALIA</b><br/><br/>Asistencia IA<br/>Interpretación natural<br/>Explicación de hallazgos"]:::tot
+                    end
+
+                    U_Func -- "diseña / aprueba" --> DC
+                    U_Tec -- "administra / audita" --> DC
+                    Ent -- "reglas normativas" --> DC
+                    
+                    DC -- "paquetes / runtime" --> TR
+                    TR -- "indicadores / hallazgos" --> DC
+                    DC -- "indicadores / hallazgos" --> TS
+                    DC <-->|"sugerencias IA / contexto"| TOT
+                    
+                    style Boundary fill:none,stroke:#475569,stroke-width:2px,stroke-dasharray: 5 5`,
+                details: `
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Propósito de la Vista</h3>
+                    <p class="mb-4">Este diagrama de Nivel 1 (Contexto) establece los límites del sistema DAQUE. Su objetivo principal es abstraer la complejidad interna para mostrar a los <em>stakeholders</em> cómo el sistema interactúa con los actores humanos y con los sistemas satélites en el ecosistema corporativo.</p>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Decisiones Arquitectónicas Clave</h3>
+                    <ul class="list-disc pl-5 space-y-2 mb-4">
+                        <li><strong>Desacoplamiento Control-Ejecución:</strong> Se define un patrón de "Gobierno Centralizado, Ejecución Descentralizada". DAQUE Core es la única fuente de la verdad para el diseño de reglas, pero la carga computacional pesada se delega a las instancias locales de TÓTAL REPORT®.</li>
+                        <li><strong>Integración de IA Perimetral:</strong> La asistencia generativa (TOTALIA) se mantiene como un actor externo. Esto permite evolucionar los modelos de lenguaje sin requerir re-despliegues del Core de DAQUE y manteniendo el aislamiento de los datos normativos.</li>
+                        <li><strong>Trazabilidad Regulatoria:</strong> Se incorpora explícitamente a las "Entidades / Normas" como un driver del sistema, garantizando que todo paquete generado tenga un sustento normativo auditable.</li>
+                    </ul>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Guía para el Equipo de Desarrollo</h3>
+                    <p>Cualquier nueva integración con sistemas de terceros debe evaluarse en este nivel. Los desarrolladores no deben construir conexiones directas desde los ambientes locales de TÓTAL REPORT® hacia entidades externas para validación de reglas; todo metadato normativo debe fluir a través de DAQUE Core.</p>
+                `
+            },
+            "c4": {
+                title: "02 - Vista de Contenedores (C4 Nivel 2)",
+                desc: "Contenedores principales para administración, distribución, ejecución local y monitoreo.",
+                type: "mermaid",
+                code: `flowchart LR
+                    classDef cont fill:#e0f2fe,stroke:#0284c7,color:#0f172a,stroke-width:2px
+                    classDef sec fill:#fee2e2,stroke:#dc2626,color:#0f172a,stroke-width:2px
+                    classDef run fill:#dcfce7,stroke:#16a34a,color:#0f172a,stroke-width:2px
+                    classDef db fill:#f3e8ff,stroke:#9333ea,color:#0f172a,stroke-width:2px
+                    classDef obs fill:#ffedd5,stroke:#ea580c,color:#0f172a,stroke-width:2px
+
+                    subgraph Central ["Servidor Central DAQUE"]
+                        direction TB
+                        Portal["<b>Portal DAQUE</b><br/>UI administración<br/>Constructores<br/>Aprobaciones"]:::cont
+                        GW["<b>API Gateway</b><br/>REST/HTTPS<br/>Autentica / Rate limiting"]:::sec
+                        RS["<b>Rule Services</b><br/>Reglas<br/>Condiciones<br/>Acciones<br/>Versiones"]:::cont
+                        PS["<b>Package Services</b><br/>Paquetes<br/>Compatibilidad<br/>Firma<br/>Distribución"]:::cont
+                        TA["<b>TOTALIA Adapter</b><br/>Lenguaje natural<br/>Propuesta de regla<br/>Explicación"]:::cont
+                        AS["<b>Audit Service</b><br/>Eventos<br/>Trazabilidad<br/>Evidencias"]:::sec
+                        Repo[("<b>Repositorio Central</b><br/>Reglas, versiones, paquetes, ambientes, auditoría")]:::db
+                        
+                        Portal -- "API" --> GW
+                        GW -- "enruta" --> RS
+                        GW -- "enruta" --> PS
+                        RS -.-> TA
+                        RS & PS -.-> AS
+                        RS & PS & AS -- "persistencia" --> Repo
+                    end
+
+                    subgraph Local ["Ambientes TÓTAL REPORT®"]
+                        direction TB
+                        VA["<b>Validation Agent</b><br/>Consulta paquetes<br/>Descarga autorizada<br/>Reporta estado"]:::run
+                        IO["<b>Importador Offline</b><br/>TRVPKG<br/>Hash / firma<br/>Importación manual"]:::run
+                        RT["<b>Runtime</b><br/>Instala / activa<br/>Compila reglas<br/>Orquesta ejecución"]:::run
+                        EE["<b>Execution Engine</b><br/>SQL parametrizado<br/>Lotes<br/>Validación incremental"]:::run
+                        LR[("<b>Local Repository</b><br/>Paquetes activos<br/>Versiones instaladas<br/>Configuración")]:::db
+                        SQL[("<b>SQL Server Datos</b><br/>Staging<br/>Resultados y hallazgos")]:::db
+                        OBS["<b>Observabilidad</b><br/>Logs, métricas, indicadores a TÓTAL SUPERVISIÓN®"]:::obs
+                        
+                        VA & IO -- "instala / importa" --> RT
+                        RT -- "config" --> LR
+                        RT -- "ejecuta" --> EE
+                        EE -- "consulta/escribe" --> SQL
+                        SQL -- "métricas" --> OBS
+                    end
+
+                    PS -- "sync conectado" --> VA
+                    PS -.->|"export offline"| IO
+                    VA -- "reporta" --> AS
+                    
+                    style Central fill:none,stroke:#0284c7,stroke-width:2px,stroke-dasharray: 5 5
+                    style Local fill:#f0fdf4,stroke:#16a34a,stroke-width:2px,stroke-dasharray: 5 5`,
+                details: `
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Propósito de la Vista</h3>
+                    <p class="mb-4">Este diagrama define la topología de contenedores (aplicaciones desplegables de forma independiente). Revela cómo las macro-responsabilidades se dividen en servicios discretos tanto en el backend centralizado como en los agentes locales de los clientes.</p>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Decisiones Arquitectónicas Clave</h3>
+                    <ul class="list-disc pl-5 space-y-2 mb-4">
+                        <li><strong>API Gateway como Fachada Única:</strong> El frontend (Portal DAQUE) y los agentes locales no consumen directamente los microservicios (Rule/Package Services). Todo tráfico pasa por el Gateway para centralizar validaciones de tokens, cuotas (rate limiting) y seguridad básica.</li>
+                        <li><strong>Dualidad de Sincronización (VA vs. IO):</strong> El sistema reconoce infraestructuras híbridas. Se provee un <code>Validation Agent</code> para comunicación síncrona/API, y un <code>Importador Offline</code> para redes air-gapped, ambos convergiendo en el mismo <code>Runtime</code>.</li>
+                    </ul>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Guía para el Equipo de Desarrollo</h3>
+                    <p>El código de los servicios centrales debe ser estricto (stateless). Para el lado local, el <code>Runtime</code> y el <code>Execution Engine</code> deben construirse con un bajo consumo de memoria (footprint ligero) ya que operarán en la misma infraestructura de procesamiento de datos del cliente.</p>
+                `
+            },
+            "componentes": {
+                title: "03 - Vista de Componentes End-to-End",
+                desc: "Componentes internos principales del servidor central, runtime local y observabilidad.",
+                type: "mermaid",
+                code: `flowchart LR
+                    classDef central fill:#e0f2fe,stroke:#0284c7,color:#0f172a,stroke-width:2px
+                    classDef run fill:#dcfce7,stroke:#16a34a,color:#0f172a,stroke-width:2px
+                    classDef sec fill:#fee2e2,stroke:#dc2626,color:#0f172a,stroke-width:2px
+                    classDef db fill:#f3e8ff,stroke:#9333ea,color:#0f172a,stroke-width:2px
+
+                    subgraph Central ["Servidor Central DAQUE"]
+                        direction TB
+                        RM["<b>Rule Manager</b><br/>RF-01/02/03"]:::central
+                        RB["<b>Rule Builder</b><br/>RF-04/05/06/07/08"]:::central
+                        RC["<b>Rule Compiler</b><br/>SQL Seguro"]:::central
+                        TS["<b>Test Service</b><br/>RF-09"]:::central
+                        VS["<b>Version Service</b><br/>RF-10"]:::central
+                        PS["<b>Package Service</b><br/>RF-11"]:::central
+                        CS["<b>Compatibility Service</b><br/>RF-12"]:::central
+                        DS["<b>Distribution Service</b><br/>RF-13/14"]:::central
+                        AS["<b>Audit Service</b><br/>RF-16"]:::sec
+                        SS["<b>Security Service</b><br/>RF-19"]:::sec
+                        
+                        RM -- "usa" --> RB
+                        RB -- "compila" --> RC
+                        RC -- "prueba" --> TS
+                        TS -- "versiona" --> VS
+                        VS -- "empaqueta" --> PS
+                        PS -- "compatibilidad" --> CS
+                        PS -- "distribuye" --> DS
+                    end
+
+                    subgraph Local ["Runtime Local DAQUE en TÓTAL REPORT®"]
+                        direction TB
+                        AC["<b>Agent Client</b><br/>Sync / API"]:::run
+                        OI["<b>Offline Importer</b><br/>TRVPKG"]:::run
+                        PI["<b>Package Installer</b><br/>RF-15"]:::run
+                        AM["<b>Activation Manager</b><br/>Versión vigente"]:::run
+                        EO["<b>Execution Orchestrator</b><br/>RF-17"]:::run
+                        SE["<b>SQL Executor</b><br/>SQL Server"]:::run
+                        FM["<b>Finding Manager</b><br/>RF-18"]:::run
+                        LAL["<b>Local Audit Logger</b><br/>RF-16"]:::sec
+                        MA["<b>Monitoring Adapter</b><br/>RF-20"]:::run
+                        LR[("<b>Local Repository</b><br/>Paquetes / config")]:::db
+
+                        AC -- "descarga" --> PI
+                        OI -- "importa" --> PI
+                        PI -- "activa" --> AM
+                        AM -- "ejecuta" --> EO
+                        EO -- "SQL" --> SE
+                        SE -- "hallazgos" --> FM
+                        FM -- "monitorea" --> MA
+                        SE -- "audita" --> LAL
+                        LAL -- "config" --> LR
+                    end
+
+                    DS -- "paquetes conectados" --> AC
+                    DS -.->|"paquetes offline"| OI
+                    
+                    style Central fill:none,stroke:#0284c7,stroke-width:2px,stroke-dasharray: 5 5
+                    style Local fill:#f0fdf4,stroke:#16a34a,stroke-width:2px,stroke-dasharray: 5 5`,
+                details: `
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Propósito de la Vista</h3>
+                    <p class="mb-4">Este nivel profundiza en la estructura del código base. Muestra los componentes de software (clases, librerías, módulos) que componen cada contenedor. Es el mapa directo para la estructuración de los repositorios de código y la asignación de <em>squads</em> de desarrollo.</p>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Decisiones Arquitectónicas Clave</h3>
+                    <ul class="list-disc pl-5 space-y-2 mb-4">
+                        <li><strong>Patrón Pipeline en la Central:</strong> El flujo de una regla es un <em>Pipeline</em> estricto (Builder -> Compiler -> Test -> Version -> Package). Un desarrollador no puede invocar al <code>Package Service</code> sin que el objeto haya pasado y sido firmado por el <code>Test Service</code>.</li>
+                        <li><strong>Transpilación Segura (Rule Compiler):</strong> Se toma el AST (Abstract Syntax Tree) generado en el Builder y se transpila a T-SQL. Esto previene inyecciones SQL nativas.</li>
+                        <li><strong>Separación de Responsabilidades Locales:</strong> El <code>Execution Orchestrator</code> maneja concurrencia y lotes, mientras que el <code>SQL Executor</code> maneja el pool de conexiones. No se deben mezclar estas responsabilidades.</li>
+                    </ul>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Guía para el Equipo de Desarrollo</h3>
+                    <p>Las flechas representan inyección de dependencias (DI). Usen principios SOLID, especialmente el Principio de Inversión de Dependencias (DIP), para poder <em>mockear</em> estos componentes y lograr alta cobertura de pruebas unitarias.</p>
+                `
+            },
+            "dist_con": {
+                title: "04A - Despliegue Conectado (UML Deployment)",
+                desc: "Ambientes autorizados sincronizan paquetes desde el servidor central y ejecutan reglas localmente.",
+                type: "mermaid",
+                code: `flowchart LR
+                    classDef node fill:#f8fafc,stroke:#475569,color:#0f172a,stroke-width:2px
+                    classDef comp fill:#e0f2fe,stroke:#0284c7,color:#0f172a,stroke-width:2px
+                    classDef db fill:#f3e8ff,stroke:#9333ea,color:#0f172a,stroke-width:2px
+                    classDef sec fill:#fee2e2,stroke:#dc2626,color:#0f172a,stroke-width:2px
+                    classDef run fill:#dcfce7,stroke:#16a34a,color:#0f172a,stroke-width:2px
+
+                    subgraph Nube ["Nube / Centro de Datos DAQUE"]
+                        SD["<b>Servidor DAQUE</b><br/>Portal + API<br/>Reglas y paquetes<br/>Distribución"]:::comp
+                        RC[("<b>Repositorio Central</b><br/>ValidationRule<br/>ValidationPackage<br/>Audit")]:::db
+                        FH["<b>Firma / Hash</b><br/>Integridad<br/>Autenticidad<br/>Control de manipulación"]:::sec
+                    end
+
+                    subgraph Red ["Red segura / API"]
+                        TLS["<b>TLS / mTLS</b><br/>Canal cifrado<br/>Autenticación ambiente"]:::sec
+                        API["<b>API Gateway</b><br/>Autorización<br/>Rate limiting<br/>Trazabilidad"]:::sec
+                        POL["<b>Policy Check</b><br/>Licencia<br/>Compatibilidad<br/>Permisos"]:::sec
+                    end
+
+                    subgraph Ambiente ["Ambiente TÓTAL REPORT® conectado"]
+                        VA["<b>Validation Agent</b><br/>Consulta versión<br/>Descarga paquete<br/>Reporta instalación"]:::run
+                        DR["<b>DAQUE Runtime</b><br/>Instala<br/>Activa<br/>Orquesta ejecución"]:::run
+                        SQL[("<b>SQL Server Local</b><br/>Datos fuente<br/>Staging")]:::db
+                        TR["<b>TÓTAL REPORT®</b><br/>Cargue, transformación, pretransmisión"]:::run
+                        
+                        VA -- "4. instala" --> DR
+                        DR -- "5. ejecuta" --> SQL
+                        SQL -- "6. integra resultados" --> TR
+                    end
+
+                    VA -- "1. consulta paquetes" --> TLS
+                    TLS --> API
+                    API --> POL
+                    POL -- "2. descarga autorizada" --> VA
+                    API -- "enruta" --> SD
+                    
+                    DR -- "3. valida firma/compatibilidad" --> API
+                    VA -- "7. reporta estado" --> API
+                    
+                    style Nube fill:#f8fafc,stroke:#0284c7,stroke-width:2px,stroke-dasharray: 5 5
+                    style Red fill:#fef2f2,stroke:#dc2626,stroke-width:2px,stroke-dasharray: 5 5
+                    style Ambiente fill:#f0fdf4,stroke:#16a34a,stroke-width:2px,stroke-dasharray: 5 5`,
+                details: `
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Propósito de la Vista</h3>
+                    <p class="mb-4">Este diagrama de despliegue físico-lógico mapea cómo el software aterriza en la infraestructura de red. Ilustra el camino seguro desde que un cliente solicita reglas hasta que se integran en su motor de SQL local.</p>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Decisiones Arquitectónicas Clave</h3>
+                    <ul class="list-disc pl-5 space-y-2 mb-4">
+                        <li><strong>Arquitectura PULL (Agente Activo):</strong> La Nube DAQUE <em>nunca</em> inicia conexiones hacia la red del cliente (Push). Es el <code>Validation Agent</code> del cliente quien ejecuta llamadas HTTPS salientes periódicamente (long polling o cronjobs) para buscar paquetes. Esto evita configuraciones complejas de firewalls en los clientes.</li>
+                        <li><strong>Capa de Policy Check:</strong> Antes de despachar un binario o JSON de reglas, el Gateway interroga a este componente para asegurar que la licencia del cliente está activa y que la versión de SQL soporta el paquete.</li>
+                    </ul>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Guía para el Equipo de Desarrollo</h3>
+                    <p>Los ingenieros de infraestructura e integración continua deben asegurar que todas las comunicaciones en la "Red segura / API" se configuren forzosamente con TLS 1.2 o superior. Las rotaciones de certificados deben estar automatizadas.</p>
+                `
+            },
+            "secuencia": {
+                title: "04B - Secuencia de Sincronización Segura (UML Sequence)",
+                desc: "Vista dinámica de los 7 pasos de despliegue extraídos estrictamente de la vista de Despliegue Conectado.",
+                type: "mermaid",
+                code: `sequenceDiagram
+                    autonumber
+                    actor VA as Validation Agent<br/>(Cliente)
+                    participant GW as API Gateway<br/>& Policy Check
+                    participant SD as Servidor DAQUE<br/>(Core)
+                    participant DR as DAQUE Runtime<br/>(Local)
+                    participant SQL as SQL Server<br/>(Cliente)
+                    
+                    Note over VA, SD: Fase de Autenticación y Descarga
+                    VA->>GW: Consulta paquetes (TLS/mTLS + API Key)
+                    GW->>GW: Verifica Autorización y Rate Limiting
+                    GW->>GW: Policy Check (Licencia y Permisos)
+                    GW->>SD: Enruta petición autorizada
+                    SD-->>VA: Retorna Paquete Firmado (.trvpkg / JSON)
+                    
+                    Note over VA, SQL: Fase de Instalación Local
+                    VA->>DR: Entrega paquete para evaluación
+                    DR->>GW: Valida firma, hash y compatibilidad
+                    GW-->>DR: Confirmación de integridad
+                    DR->>DR: Instala y activa versión en repositorio local
+                    
+                    Note over DR, SQL: Fase de Ejecución y Reporte
+                    DR->>SQL: Ejecuta validaciones incrementalmente (Lotes)
+                    SQL-->>DR: Retorna hallazgos y métricas
+                    DR->>VA: Confirma éxito de ejecución
+                    VA->>GW: Reporta estado / telemetría final al servidor central
+                    `,
+                details: `
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Propósito de la Vista</h3>
+                    <p class="mb-4">Modela dinámicamente el comportamiento del sistema. Esta vista de secuencia traduce los 7 pasos estáticos del "Despliegue Conectado" en un flujo temporal estricto (Handshake), definiendo el orden exacto de las llamadas HTTP y procesos locales.</p>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Decisiones Arquitectónicas Clave</h3>
+                    <ul class="list-disc pl-5 space-y-2 mb-4">
+                        <li><strong>Validación Híbrida (Paso 4):</strong> Noten que el DAQUE Runtime no confía ciegamente en el Validation Agent. Aunque el agente descargó el paquete, el Runtime vuelve a validar la firma criptográfica (llamada al Gateway o validación de clave pública local) antes de instalarlo, previniendo ataques de intermediario (Man-in-the-Middle) dentro de la red del cliente.</li>
+                        <li><strong>Ejecución por Lotes (Paso 6):</strong> La ejecución contra el SQL Server se especifica explícitamente como "incremental", asegurando que el diseño del código contemple paginación para no desbordar la memoria (OOM) ni bloquear transacciones del cliente.</li>
+                    </ul>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Guía para el Equipo de Desarrollo</h3>
+                    <p>Los desarrolladores Backend deben implementar cada flecha sólida como un endpoint REST específico (ej. <code>GET /api/v1/packages/latest</code>, <code>POST /api/v1/telemetry</code>). Las respuestas deben seguir estándares HTTP (200 OK, 401 Unauthorized, 429 Too Many Requests para el Rate Limiting en el Gateway).</p>
+                `
+            },
+            "dist_desc": {
+                title: "05 - Despliegue Desconectado (UML Deployment)",
+                desc: "Distribución offline mediante paquete firmado, validado e instalado manualmente.",
+                type: "mermaid",
+                code: `flowchart LR
+                    classDef comp fill:#e0f2fe,stroke:#0284c7,color:#0f172a,stroke-width:2px
+                    classDef sec fill:#fee2e2,stroke:#dc2626,color:#0f172a,stroke-width:2px
+                    classDef trans fill:#f1f5f9,stroke:#64748b,color:#0f172a,stroke-width:2px
+                    classDef run fill:#dcfce7,stroke:#16a34a,color:#0f172a,stroke-width:2px
+                    classDef db fill:#f3e8ff,stroke:#9333ea,color:#0f172a,stroke-width:2px
+
+                    subgraph Central ["Servidor Central DAQUE"]
+                        PB["<b>Package Builder</b><br/>Reglas aprobadas<br/>Dependencias<br/>Notas de liberación"]:::comp
+                        ES["<b>Export Service</b><br/>TRVPKG / ZIP firmado<br/>Manifest.json<br/>Catálogos"]:::comp
+                        FD["<b>Firma Digital</b><br/>Hash SHA-256<br/>Emisor<br/>Vigencia"]:::sec
+                    end
+
+                    subgraph Canal ["Canal seguro controlado"]
+                        direction TB
+                        PE["<b>Paquete exportado</b><br/>Archivo firmado<br/>Sin alteración<br/>Trazabilidad de entrega"]:::sec
+                        TS["<b>Transferencia segura</b><br/>Canal aprobado<br/>Custodia<br/>Control de integridad"]:::trans
+                        RE["<b>Registro de entrega</b><br/>Responsable<br/>Fecha<br/>Destino"]:::sec
+                        
+                        PE --> TS --> RE
+                    end
+
+                    subgraph Aislado ["Ambiente TÓTAL REPORT® aislado"]
+                        direction TB
+                        OI["<b>Offline Importer</b><br/>Valida archivo<br/>Lee manifiesto<br/>Rechaza alteraciones"]:::run
+                        CC["<b>Compatibility Check</b><br/>TÓTAL REPORT®<br/>DAQUE Runtime<br/>SQL Server"]:::sec
+                        IA["<b>Installer / Activator</b><br/>Instala paquete<br/>Activa versión<br/>Rollback"]:::run
+                        EE["<b>Execution Engine</b><br/>Ejecución local<br/>Hallazgos<br/>Auditoría"]:::db
+                        
+                        OI -- "3. valida firma" --> CC
+                        CC -- "4. valida compatibilidad" --> IA
+                        IA -- "5. activa" --> EE
+                    end
+
+                    ES -- "1. exporta" --> PE
+                    PE -- "2. entrega" --> OI
+                    EE -- "6. comprobante instalación" --> RE
+
+                    style Central fill:#f8fafc,stroke:#0284c7,stroke-width:2px,stroke-dasharray: 5 5
+                    style Canal fill:#fef2f2,stroke:#dc2626,stroke-width:2px,stroke-dasharray: 5 5
+                    style Aislado fill:#f0fdf4,stroke:#16a34a,stroke-width:2px,stroke-dasharray: 5 5`,
+                details: `
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Propósito de la Vista</h3>
+                    <p class="mb-4">Describe el protocolo de operación para entidades críticas (gobierno, militares, o sector financiero extremo) que operan en redes <em>Air-Gapped</em> (sin salida a internet). Garantiza que el software se pueda distribuir de forma asíncrona sin comprometer la integridad y autenticidad.</p>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Decisiones Arquitectónicas Clave</h3>
+                    <ul class="list-disc pl-5 space-y-2 mb-4">
+                        <li><strong>Formato Propietario (TRVPKG):</strong> Los paquetes no se distribuyen como simples SQLs crudos. Se consolida todo en un archivo cifrado que contiene un <code>Manifest.json</code> y la firma digital. Cualquier byte modificado en tránsito invalida el paquete.</li>
+                        <li><strong>Compatibilidad Evaluada en Destino:</strong> Como el servidor central no puede interrogar la base de datos del cliente antes de enviarlo (al no haber red), la validación de compatibilidad se traslada al <code>Offline Importer</code> local. Si falla, el componente realiza un <em>Rollback</em> inmediato.</li>
+                    </ul>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Guía para el Equipo de Desarrollo</h3>
+                    <p>Al programar el <code>Export Service</code> y el <code>Offline Importer</code>, utilicen librerías criptográficas asimétricas estándar. DAQUE firma con su llave privada en la central, y el cliente verifica usando la llave pública incrustada en el binario del Importer. Eviten crear algoritmos criptográficos propios.</p>
+                `
+            },
+            "ciclo": {
+                title: "06 - Ciclo de Vida de Regla y Paquete",
+                desc: "Flujo gobernado: crear, probar, aprobar, empaquetar, distribuir, activar, ejecutar y monitorear.",
+                type: "mermaid",
+                code: `flowchart LR
+                    classDef b1 fill:#e0f2fe,stroke:#0284c7,color:#0f172a,stroke-width:2px
+                    classDef b2 fill:#fee2e2,stroke:#dc2626,color:#0f172a,stroke-width:2px
+                    classDef b3 fill:#ffedd5,stroke:#ea580c,color:#0f172a,stroke-width:2px
+                    classDef b4 fill:#dcfce7,stroke:#16a34a,color:#0f172a,stroke-width:2px
+                    classDef b5 fill:#f3e8ff,stroke:#9333ea,color:#0f172a,stroke-width:2px
+
+                    S1["<b>1. Crear regla</b><br/>RF-01/02"]:::b1
+                    S2["<b>2. Construir lógica</b><br/>RF-04/05/06/07/08"]:::b1
+                    S3["<b>3. Probar regla</b><br/>RF-09"]:::b1
+                    S4["<b>4. Aprobar / liberar</b><br/>RF-10/16"]:::b2
+                    S5["<b>5. Crear paquete</b><br/>RF-11"]:::b1
+                    
+                    S6["<b>6. Validar compatibilidad</b><br/>RF-12"]:::b2
+                    S7["<b>7. Distribuir / exportar</b><br/>RF-13/14"]:::b3
+                    S8["<b>8. Instalar / activar</b><br/>RF-15"]:::b4
+                    S9["<b>9. Ejecutar validaciones</b><br/>RF-17"]:::b4
+                    S10["<b>10. Hallazgos / monitoreo</b><br/>RF-18/20"]:::b3
+
+                    S1 --> S2 --> S3 --> S4 --> S5
+                    S5 --> S6
+                    S6 --> S7 --> S8 --> S9 --> S10
+
+                    subgraph Controles ["Controles transversales"]
+                        direction LR
+                        C1["<b>Auditoría</b><br/>Eventos de punta a punta"]:::b2
+                        C2["<b>Seguridad</b><br/>Roles, firma, hash, SQL seguro"]:::b2
+                        C3["<b>Versionamiento</b><br/>Reglas y paquetes inmutables"]:::b5
+                        C4["<b>Trazabilidad</b><br/>Regla-Paquete-Ambiente"]:::b3
+                    end
+
+                    S10 -. "registra" .-> C1
+                    S6 -. "mide" .-> C2
+                    
+                    style Controles fill:#fef2f2,stroke:#dc2626,stroke-width:2px,stroke-dasharray: 5 5`,
+                details: `
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Propósito de la Vista</h3>
+                    <p class="mb-4">Funciona como una <em>Máquina de Estados Finita (State Machine)</em>. Define rigurosamente la secuencia inalterable que sufre una norma de negocio desde que se concibe funcionalmente hasta que arroja hallazgos técnicos sobre datos reales.</p>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Decisiones Arquitectónicas Clave</h3>
+                    <ul class="list-disc pl-5 space-y-2 mb-4">
+                        <li><strong>Inmutabilidad Versionada (Nodo 5 y Controles):</strong> Una vez que una regla o paquete es aprobado (estado 4), se considera "Locked/Inmutable". Ninguna modificación es posible. Si hay un error, se genera una nueva versión que pasará el flujo completo nuevamente (Semantic Versioning).</li>
+                        <li><strong>Transversalidad de Controles:</strong> Los subsistemas de Auditoría, Seguridad y Trazabilidad no pertenecen a una etapa del flujo, sino que "escuchan" eventos de todas las etapas, permitiendo generar linajes de ejecución perfectos.</li>
+                    </ul>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Guía para el Equipo de Desarrollo</h3>
+                    <p>A nivel de base de datos y de APIs, se deben implementar validaciones de estado estricto (Ej. <code>if(rule.status !== 'APPROVED') return Exception();</code>). Los eventos a los <em>Controles transversales</em> deben ser asincrónicos, recomendablemente usando colas para no ralentizar las transiciones de estado.</p>
+                `
+            },
+            "datos": {
+                title: "07 - Vista de Datos y Persistencia",
+                desc: "Modelo lógico agrupado por dominio: reglas, paquetes, ambientes, distribución, ejecución y hallazgos.",
+                type: "mermaid",
+                code: `flowchart TB
+                    classDef b_regla fill:#e0f2fe,stroke:#0284c7,color:#0f172a,stroke-width:2px
+                    classDef b_paq fill:#f3e8ff,stroke:#9333ea,color:#0f172a,stroke-width:2px
+                    classDef b_amb fill:#dcfce7,stroke:#16a34a,color:#0f172a,stroke-width:2px
+                    classDef b_ejec fill:#ffedd5,stroke:#ea580c,color:#0f172a,stroke-width:2px
+
+                    subgraph DominioReglas ["Reglas"]
+                        VR["<b>ValidationRule</b><br/>Regla maestra"]:::b_regla
+                        VRV["<b>ValidationRuleVersion</b><br/>JSON / SQL / vigencia"]:::b_regla
+                        VC["<b>Condition</b><br/>AND/OR"]:::b_regla
+                        VA["<b>Action</b><br/>Error/Fix"]:::b_regla
+                        
+                        VR -- "1:N" --> VRV
+                        VRV -- "1:N" --> VC
+                        VRV -- "1:N" --> VA
+                    end
+
+                    subgraph DominioPaquetes ["Paquetes"]
+                        VP["<b>ValidationPackage</b><br/>Paquete liberado"]:::b_paq
+                        PR["<b>PackageRule</b><br/>Regla versión"]:::b_paq
+                        CMP["<b>Compatibility</b><br/>TR / Runtime / SQL"]:::b_paq
+                        
+                        VP -- "1:N" --> PR
+                        PR -- "1:N" --> CMP
+                    end
+
+                    subgraph DominioAmbientes ["Ambientes y distribución"]
+                        ENV["<b>Environment</b><br/>Ambiente destino"]:::b_amb
+                        DIST["<b>Distribution</b><br/>Asignación"]:::b_amb
+                        DL["<b>DownloadLog</b><br/>Descarga"]:::b_amb
+                        EL["<b>ExportLog</b><br/>Exportación"]:::b_amb
+                        IL["<b>InstallationLog</b><br/>Instalación"]:::b_amb
+                        ACT["<b>Activation</b><br/>Versión vigente"]:::b_amb
+                        
+                        ENV -- "asigna" --> DIST
+                        DIST -- "descarga" --> DL
+                        DIST -- "exporta" --> EL
+                        DL -- "origen descarga" --> IL
+                        EL -- "origen importación" --> IL
+                        IL -- "activa" --> ACT
+                    end
+
+                    subgraph DominioEjecucion ["Ejecución y resultados"]
+                        direction LR
+                        VEL["<b>ValidationExecutionLog</b><br/>Ejecución por regla/paquete<br/>Etapa, corte, métricas"]:::b_ejec
+                        VF["<b>ValidationFinding</b><br/>Hallazgo por registro<br/>Valor actual/esperado"]:::b_ejec
+                        
+                        VEL -- "1:N hallazgos" --> VF
+                    end
+
+                    VRV -- "N:M" --> PR
+                    VP -- "compatible" --> ENV
+                    VA -- "regla ejecutada" --> VEL
+                    ACT -- "ejecuta" --> VEL
+
+                    style DominioReglas fill:#f8fafc,stroke:#0284c7,stroke-width:2px,stroke-dasharray: 5 5
+                    style DominioPaquetes fill:#faf5ff,stroke:#9333ea,stroke-width:2px,stroke-dasharray: 5 5
+                    style DominioAmbientes fill:#f0fdf4,stroke:#16a34a,stroke-width:2px,stroke-dasharray: 5 5
+                    style DominioEjecucion fill:#fff7ed,stroke:#ea580c,stroke-width:2px,stroke-dasharray: 5 5`,
+                details: `
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Propósito de la Vista</h3>
+                    <p class="mb-4">Esquema estructural de base de datos (Conceptual Entity-Relationship). Asegura el principio de <em>Normalización</em> y define las cardinalidades que modelan la lógica de negocio subyacente. Los dominios evitan tablas monstruosas monolíticas.</p>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Decisiones Arquitectónicas Clave</h3>
+                    <ul class="list-disc pl-5 space-y-2 mb-4">
+                        <li><strong>Identidad vs Defininción (Regla Maestra y Version):</strong> Para no perder el histórico normativo, la tabla <code>ValidationRule</code> solo guarda el ID unívoco (metadato inmutable), mientras que <code>ValidationRuleVersion</code> contiene el payload lógico (JSON y SQL).</li>
+                        <li><strong>Separación Transaccional (Ejecución):</strong> Las tablas del dominio de Ejecución experimentarán millones de operaciones DML (Inserts). Estructuralmente deben estar desacopladas o particionadas de las tablas del Dominio de Reglas.</li>
+                    </ul>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Guía para el Equipo de Desarrollo</h3>
+                    <p>Empleen ORMs como Entity Framework o Hibernate definiendo estrictamente estas restricciones de llaves foráneas. Para las tablas <code>ValidationExecutionLog</code> y <code>ValidationFinding</code>, consideren particionamiento físico (por fecha o cliente) a nivel de esquema de SQL Server para asegurar performance.</p>
+                `
+            },
+            "seguridad": {
+                title: "08 - Vista de Seguridad, Auditoría y Observabilidad",
+                desc: "Controles transversales para proteger reglas, paquetes, ejecución SQL y trazabilidad operativa.",
+                type: "mermaid",
+                code: `flowchart LR
+                    classDef sec fill:#fee2e2,stroke:#dc2626,color:#0f172a,stroke-width:2px
+                    classDef obs fill:#ffedd5,stroke:#ea580c,color:#0f172a,stroke-width:2px
+
+                    subgraph Identidad ["Identidad y acceso"]
+                        direction TB
+                        IAM["<b>IAM / Roles</b><br/>Administrador<br/>Diseñador<br/>Aprobador<br/>Auditor"]:::sec
+                        SEG["<b>Segregación</b><br/>Diseñar ≠ aprobar<br/>Aprobar ≠ liberar<br/>Operar ≠ auditar"]:::sec
+                        AUT["<b>Autenticación ambiente</b><br/>mTLS / tokens<br/>Ambiente autorizado<br/>Licenciamiento"]:::sec
+                    end
+
+                    subgraph Proteccion ["Protección de paquetes y ejecución"]
+                        direction TB
+                        FIR["<b>Firma e integridad</b><br/>Hash SHA-256<br/>Firma digital<br/>Rechazo si altera"]:::sec
+                        SQL["<b>SQL seguro</b><br/>Compilador<br/>Parámetros<br/>Sin DROP/DELETE/EXEC"]:::sec
+                        COM["<b>Compatibilidad previa</b><br/>TÓTAL REPORT®<br/>DAQUE Runtime<br/>SQL Server"]:::sec
+                    end
+
+                    subgraph Monitoreo ["Auditoría y monitoreo"]
+                        direction TB
+                        AT["<b>Audit Trail</b><br/>Reglas<br/>Paquetes<br/>Instalación<br/>Activación"]:::obs
+                        EXL["<b>Execution Logs</b><br/>Registros evaluados<br/>Errores<br/>Tiempos"]:::obs
+                        DASH["<b>Dashboards</b><br/>Estado<br/>Calidad de datos<br/>Ambientes"]:::obs
+                        ALE["<b>Alertas</b><br/>Adopción<br/>Hallazgos Críticos normativos<br/>Ambientes desactualizados<br/>Paquetes fallidos"]:::obs
+                    end
+
+                    IAM -- "autoriza" --> FIR
+                    SEG -- "controla" --> SQL
+                    FIR -- "evidencia" --> AT
+                    SQL -- "telemetría" --> EXL
+                    COM -- "estado" --> DASH
+                    EXL -- "indicadores" --> DASH
+                    DASH -- "notifica" --> ALE
+
+                    style Identidad fill:#fef2f2,stroke:#dc2626,stroke-width:2px,stroke-dasharray: 5 5
+                    style Proteccion fill:#fef2f2,stroke:#dc2626,stroke-width:2px,stroke-dasharray: 5 5
+                    style Monitoreo fill:#fff7ed,stroke:#ea580c,stroke-width:2px,stroke-dasharray: 5 5`,
+                details: `
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Propósito de la Vista</h3>
+                    <p class="mb-4">Describe el enfoque de <em>Defense-in-Depth</em> (Defensa en Profundidad). Al tratarse de un sistema que inyecta código a motores de clientes corporativos, la seguridad y la innegabilidad de las acciones son los NFRs más críticos.</p>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Decisiones Arquitectónicas Clave</h3>
+                    <ul class="list-disc pl-5 space-y-2 mb-4">
+                        <li><strong>Segregación de Funciones Duras (SoD):</strong> A nivel de IAM, el rol que "Diseña" una regla no puede ser el que la "Aprueba". Esto evita puertas traseras inyectadas por un único individuo.</li>
+                        <li><strong>SQL Seguro (Sandboxing Teórico):</strong> El transpilador aplica listas blancas. Las reglas no pueden contener sentencias DDL ni DML destructivo, operando en un ambiente estricto de SOLO LECTURA hacia los datos fuente.</li>
+                        <li><strong>Audit Trail de WORM (Write-Once-Read-Many):</strong> Toda la capa de Monitoreo de auditoría garantiza que los registros no se alteran, previniendo fraude interno.</li>
+                    </ul>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Guía para el Equipo de Desarrollo</h3>
+                    <p>Integrar escaneos de inyección SQL en la capa de <em>Rule Compiler</em>. A nivel de infraestructura, las API deben asegurar OAuth 2.0 y mTLS máquina a máquina. Utilizar métricas como Prometheus o Azure Application Insights para alimentar la caja de "Alertas".</p>
+                `
+            },
+            "stack": {
+                title: "09 - Matriz de Estándares y Stack Tecnológico",
+                desc: "Definición estricta de tecnologías inferidas de los requerimientos y componentes documentados.",
+                type: "mermaid",
+                code: `block-beta
+                    columns 4
+                    block:Frontend:2
+                        A["<b>Portal Web DAQUE</b><br/>(Single Page App)"]
+                        B["<b>Dashboards Observabilidad</b><br/>(Telemetría/Métricas)"]
+                    end
+                    block:Backend:2
+                        C["<b>DAQUE Core Services</b><br/>(Microservicios REST API)"]
+                        D["<b>Validation Agent</b><br/>(Daemon / Worker local)"]
+                    end
+                    block:Datos:2
+                        E["<b>Repositorio Central DAQUE</b><br/>(RDBMS Relacional)"]
+                        F["<b>TÓTAL REPORT® Database</b><br/>(Microsoft SQL Server Local)"]
+                    end
+                    block:Seguridad:2
+                        G["<b>Protocolos en Tránsito</b><br/>(HTTPS / TLS 1.2+ / mTLS)"]
+                        H["<b>Criptografía Aplicada</b><br/>(Hash SHA-256 / Firmas Asimétricas)"]
+                    end
+                    block:Formatos:4
+                        I["<b>Archivo TRVPKG</b><br/>(Binario/ZIP Cifrado)"]
+                        J["<b>Manifest.json</b><br/>(Metadatos de Dependencias)"]
+                        K["<b>T-SQL Parametrizado</b><br/>(Salida Transpilador Seguro)"]
+                        L["<b>API Payloads</b><br/>(REST / JSON Estricto)"]
+                    end
+
+                    style Frontend fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0f172a
+                    style Backend fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0f172a
+                    style Datos fill:#f3e8ff,stroke:#9333ea,stroke-width:2px,color:#0f172a
+                    style Seguridad fill:#fee2e2,stroke:#dc2626,stroke-width:2px,color:#0f172a
+                    style Formatos fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#0f172a
+                    `,
+                details: `
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Propósito de la Vista</h3>
+                    <p class="mb-4">Estandariza las herramientas, protocolos y formatos de archivo permitidos para construir el sistema DAQUE, extraídos explícitamente del diseño de arquitectura (ej. uso mandatario de SQL Server local, SHA-256, y formato propietario TRVPKG).</p>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Decisiones Arquitectónicas Clave</h3>
+                    <ul class="list-disc pl-5 space-y-2 mb-4">
+                        <li><strong>Dependencia Fuerte a SQL Server (Motor de Ejecución):</strong> Dado que el TÓTAL REPORT® y las reglas generadas operan sobre este motor específico, el <em>Rule Compiler</em> no necesita ser agnóstico (ORM genérico), sino que debe optimizarse agresivamente para dialéctica T-SQL de Microsoft.</li>
+                        <li><strong>Estandarización JSON:</strong> Las comunicaciones API, así como los metadatos de los paquetes distribuidos offline (<code>Manifest.json</code>) están forzados a usar este estándar, garantizando interoperabilidad entre los lenguajes del Backend Central y los Agentes Locales.</li>
+                    </ul>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Guía para el Equipo de Desarrollo</h3>
+                    <p>Cualquier adopción de una librería de terceros que rompa estos estándares (ej. intentar usar XML para serialización, o intentar procesar reglas en memoria de la aplicación en vez de usar SQL Server) debe ser bloqueada durante los Code Reviews a menos que sea aprobada por el Comité de Arquitectura.</p>
+                `
+            }
+        };
+
+        window.loadDiagram = async function(key) {
+            // Update UI Sidebar
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-sky-50', 'text-sky-700', 'border-r-4', 'border-sky-600', 'font-semibold');
+                btn.classList.add('text-slate-600', 'hover:bg-slate-50');
+            });
+            const activeBtn = document.getElementById('btn-' + key);
+            activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-50');
+            activeBtn.classList.add('bg-sky-50', 'text-sky-700', 'border-r-4', 'border-sky-600', 'font-semibold');
+
+            const item = diagrams[key];
+            document.getElementById('diagram-title').innerText = item.title;
+            document.getElementById('diagram-desc').innerText = item.desc;
+            
+            // Render Documentation details
+            const detailContainer = document.getElementById('diagram-details-content');
+            detailContainer.innerHTML = item.details;
+            
+            const container = document.getElementById('diagram-canvas');
+            
+            if (item.type === 'html') {
+                container.innerHTML = item.code;
+                document.getElementById('export-tools').classList.add('hidden'); // Hide export buttons for HTML text
+            } else {
+                document.getElementById('export-tools').classList.remove('hidden');
+                container.innerHTML = '<div class="flex justify-center py-20"><div class="animate-spin rounded-full h-12 w-12 border-b-2 border-sky-600"></div></div>';
+                try {
+                    const { svg } = await mermaid.render('mermaid-svg-' + key, item.code);
+                    container.innerHTML = svg;
+                    
+                    // Add padding and preserve styles within the generated SVG for better exporting
+                    const svgEl = container.querySelector('svg');
+                    if(svgEl) {
+                        svgEl.style.backgroundColor = "#ffffff";
+                        svgEl.style.padding = "20px";
+                        svgEl.style.borderRadius = "8px";
+                        
+                        // Specific fix for block-beta width to prevent cutting off in SVGs
+                        if(key === 'stack') {
+                            svgEl.style.width = "100%";
+                            svgEl.style.maxWidth = "800px";
+                        }
+                    }
+                } catch (error) {
+                    container.innerHTML = `<div class="p-4 text-red-600 bg-red-50 rounded-lg">Error al renderizar el diagrama: ${error.message}</div>`;
+                }
+            }
+        };
+
+        // --- FUNCIONES DE EXPORTACIÓN DE ALTA CALIDAD ---
+
+        window.downloadSVG = function() {
+            const svgElement = document.querySelector('#diagram-canvas svg');
+            if(!svgElement) return alert("No hay diagrama para exportar.");
+            
+            const svgData = new XMLSerializer().serializeToString(svgElement);
+            // Add xml namespace if missing
+            const cleanSvgData = svgData.includes('xmlns="http://www.w3.org/2000/svg"') ? svgData : svgData.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
+            
+            const blob = new Blob([cleanSvgData], {type: "image/svg+xml;charset=utf-8"});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = document.getElementById('diagram-title').innerText.replace(/[^a-z0-9]/gi, '_').toLowerCase() + ".svg";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        };
+
+        window.downloadPNG = function() {
+            const svgElement = document.querySelector('#diagram-canvas svg');
+            if(!svgElement) return alert("No hay diagrama para exportar.");
+            
+            const svgData = new XMLSerializer().serializeToString(svgElement);
+            const cleanSvgData = svgData.includes('xmlns="http://www.w3.org/2000/svg"') ? svgData : svgData.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
+            
+            const canvas = document.createElement("canvas");
+            const ctx = canvas.getContext("2d");
+            const img = new Image();
+            
+            // Factor de escala para alta resolución (3x DPI)
+            const scaleFactor = 3;
+            const bbox = svgElement.getBoundingClientRect();
+            
+            canvas.width = bbox.width * scaleFactor;
+            canvas.height = bbox.height * scaleFactor;
+
+            img.onload = function() {
+                // Fondo blanco
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                // Dibujar SVG escalado
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                
+                const a = document.createElement("a");
+                a.download = document.getElementById('diagram-title').innerText.replace(/[^a-z0-9]/gi, '_').toLowerCase() + "_hd.png";
+                a.href = canvas.toDataURL("image/png", 1.0);
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            };
+            
+            // Usar base64 para evitar problemas de CORS/Taint en el canvas
+            img.src = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(cleanSvgData)));
+        };
+
+        // Inicialización
+        window.addEventListener('DOMContentLoaded', () => {
+            loadDiagram('intro');
+        });
+    </script>
+    <style>
+        /* Ensures the SVG diagrams scale nicely */
+        #diagram-canvas svg {
+            max-width: 100%;
+            height: auto;
+            margin: 0 auto;
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans h-screen overflow-hidden flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-slate-900 text-white shadow-md z-10 border-b-4 border-sky-600">
+        <div class="max-w-screen-2xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <svg class="w-8 h-8 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                <h1 class="text-xl font-bold tracking-wide">DAQUE <span class="text-slate-400 font-normal">| Arquitectura Empresarial</span></h1>
+            </div>
+            <div class="text-sm font-medium text-slate-300 bg-slate-800 px-3 py-1 rounded-full border border-slate-700">
+                Portal de Documentación Técnica
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <div class="flex flex-1 overflow-hidden w-full bg-slate-100 shadow-inner">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="w-72 bg-white border-r border-slate-200 overflow-y-auto flex-shrink-0 shadow-[inset_-4px_0_10px_rgba(0,0,0,0.02)] z-10">
+            <div class="p-5 text-xs font-bold text-slate-400 uppercase tracking-widest border-b border-slate-200 bg-slate-50">
+                Vistas de Arquitectura
+            </div>
+            <nav class="flex flex-col py-2">
+                <!-- NUEVA OPCIÓN DE INTRODUCCIÓN -->
+                <button id="btn-intro" onclick="loadDiagram('intro')" class="tab-btn text-left px-5 py-3 text-sm transition-colors border-r-4 border-transparent font-medium bg-amber-50 border-amber-200">
+                    <span class="text-amber-700 font-bold">00. Introducción (SAD)</span>
+                </button>
+                <button id="btn-ctx" onclick="loadDiagram('ctx')" class="tab-btn text-left px-5 py-3 text-sm transition-colors border-r-4 border-transparent font-medium">
+                    01. Contexto Arquitectónico
+                </button>
+                <button id="btn-c4" onclick="loadDiagram('c4')" class="tab-btn text-left px-5 py-3 text-sm transition-colors border-r-4 border-transparent font-medium">
+                    02. Contenedores
+                </button>
+                <button id="btn-componentes" onclick="loadDiagram('componentes')" class="tab-btn text-left px-5 py-3 text-sm transition-colors border-r-4 border-transparent font-medium">
+                    03. Componentes End-to-End
+                </button>
+                <button id="btn-dist_con" onclick="loadDiagram('dist_con')" class="tab-btn text-left px-5 py-3 text-sm transition-colors border-r-4 border-transparent font-medium">
+                    04A. Despliegue Conectado
+                </button>
+                <button id="btn-secuencia" onclick="loadDiagram('secuencia')" class="tab-btn text-left px-5 py-3 text-sm transition-colors border-r-4 border-transparent font-medium">
+                    04B. Secuencia Sincronización
+                </button>
+                <button id="btn-dist_desc" onclick="loadDiagram('dist_desc')" class="tab-btn text-left px-5 py-3 text-sm transition-colors border-r-4 border-transparent font-medium">
+                    05. Despliegue Desconectado
+                </button>
+                <button id="btn-ciclo" onclick="loadDiagram('ciclo')" class="tab-btn text-left px-5 py-3 text-sm transition-colors border-r-4 border-transparent font-medium">
+                    06. Ciclo de Vida
+                </button>
+                <button id="btn-datos" onclick="loadDiagram('datos')" class="tab-btn text-left px-5 py-3 text-sm transition-colors border-r-4 border-transparent font-medium">
+                    07. Datos y Persistencia
+                </button>
+                <button id="btn-seguridad" onclick="loadDiagram('seguridad')" class="tab-btn text-left px-5 py-3 text-sm transition-colors border-r-4 border-transparent font-medium">
+                    08. Seguridad y Auditoría
+                </button>
+                <button id="btn-stack" onclick="loadDiagram('stack')" class="tab-btn text-left px-5 py-3 text-sm transition-colors border-r-4 border-transparent font-medium">
+                    09. Stack Tecnológico
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 overflow-y-auto bg-slate-50 p-6 md:p-10 flex flex-col items-center">
+            <div class="max-w-6xl w-full flex flex-col gap-8">
+                
+                <!-- Diagram Header & Controls -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-l-4 border-l-sky-600">
+                    <div>
+                        <h2 id="diagram-title" class="text-2xl font-bold text-slate-800 tracking-tight">Cargando...</h2>
+                        <p id="diagram-desc" class="text-slate-500 mt-1 text-sm"></p>
+                    </div>
+                    
+                    <!-- HERRAMIENTAS DE EXPORTACIÓN -->
+                    <div id="export-tools" class="flex gap-2 hidden">
+                        <button onclick="downloadPNG()" class="flex items-center gap-2 px-4 py-2 bg-white border border-slate-300 text-slate-700 text-sm font-medium rounded-lg hover:bg-slate-50 hover:text-sky-700 transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                            PNG (Alta Res)
+                        </button>
+                        <button onclick="downloadSVG()" class="flex items-center gap-2 px-4 py-2 bg-sky-600 text-white text-sm font-medium rounded-lg hover:bg-sky-700 transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                            Vector SVG
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Diagram Canvas -->
+                <div class="bg-white p-2 rounded-xl shadow-md border border-slate-200 w-full overflow-hidden flex items-center justify-center relative min-h-[400px]">
+                    <!-- Background Grid Pattern for architectural feel -->
+                    <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: linear-gradient(#1a202c 1px, transparent 1px), linear-gradient(90deg, #1a202c 1px, transparent 1px); background-size: 20px 20px;"></div>
+                    
+                    <div id="diagram-canvas" class="w-full relative z-10 p-4 flex justify-center">
+                        <!-- Renderizado de Mermaid JS o HTML aquí -->
+                    </div>
+                </div>
+                
+                <!-- DOCUMENTACIÓN DETALLADA (Explicación del Arquitecto) -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        <h3 class="font-bold text-slate-700 tracking-wide uppercase text-sm">Documentación Técnica Detallada</h3>
+                    </div>
+                    <div id="diagram-details-content" class="p-6 md:p-8 text-slate-600 text-sm leading-relaxed">
+                        <!-- La explicación detallada en HTML dinámico se inyectará aquí -->
+                    </div>
+                </div>
+                
+                <div class="text-xs text-slate-400 text-center font-medium uppercase tracking-widest mt-2 pb-8">
+                    Generado para revisión técnica
+                </div>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>
